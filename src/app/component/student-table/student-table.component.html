@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="card mt-5">
+        <div class="card-body" *ngIf="stdArr.length>0; else NoStudent">
+            <div class="table table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Sr No.</th>
+                            <th>Fname</th>
+                            <th>Lname</th>
+                            <th>Email</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let std of  stdArr; let i=index; trackby:trackById">
+                            <td>{{i+1}}</td>
+                            <td>{{std.fname}}</td>
+                            <td>{{std.lname}}</td>
+                            <td>{{std.email}}</td>
+                            <td>
+                                <button 
+                                (click)="OnEditStd(std)"
+                                mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                            </td>
+                            <td>
+                                <button
+                                (click)="OnRemoveStd(std.stdid)"
+                                mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #NoStudent>
+    <p class="alert alert-info">
+        No student Data Is Avilable!!!
+    </p>
+</ng-template>

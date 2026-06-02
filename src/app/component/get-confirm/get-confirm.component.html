@@ -1,0 +1,10 @@
+<p>{{getmsg || 'are you sure do you want to remove this student!!!'}}</p>
+
+<div class="d-flex justify-content-between">
+    <button 
+    (click)="OnClick(true)"
+    mat-raised-button color="primary">Yes</button>
+    <button 
+    (click)="OnClick(false)"
+    mat-raised-button color="warn">No</button>
+</div>
